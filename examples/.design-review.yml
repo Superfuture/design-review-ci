@@ -1,0 +1,5 @@
+# What design-review checks on each PR.
+urls:
+  - examples/sample.html      # local file, http://, or https:// all work
+viewports: [375, 1280]        # mobile + desktop
+fail_on: blocking             # blocking | any | none — gates the merge

@@ -1,0 +1,31 @@
+name: "design-review"
+description: "Design + accessibility review on every PR — renders changed UI, flags regressions, comments on the PR."
+branding:
+  icon: "eye"
+  color: "orange"
+inputs:
+  config:
+    description: "Path to the .design-review.yml config (relative to repo root)."
+    required: false
+    default: ".design-review.yml"
+  github-token:
+    description: "Token used to post the PR comment."
+    required: false
+    default: ${{ github.token }}
+runs:
+  using: "composite"
+  steps:
+    - name: Install dependencies
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm install --no-audit --no-fund
+    - name: Install Chromium
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npx playwright install --with-deps chromium
+    - name: Run design-review
+      shell: bash
+      run: node "${{ github.action_path }}/src/run.js"
+      env:
+        INPUT_CONFIG: ${{ inputs.config }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
