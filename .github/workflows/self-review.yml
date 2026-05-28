@@ -1,6 +1,6 @@
 name: design-review
 on:
-  pull_request:
+  # Manual only — not run on every PR. Trigger from the Actions tab when needed.
   workflow_dispatch:
 permissions:
   contents: read
